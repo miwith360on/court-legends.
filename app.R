@@ -1881,6 +1881,7 @@ load_module <- function(f) {
            error = function(e) { message("Skipped ", f, ": ", conditionMessage(e)); FALSE })
 }
 LG_ON <- load_module("league.R") && exists("lg_server")   # League season and playoffs (league.R)
+OF_ON <- load_module("on_fire.R") && exists("of_need")   # On fire: 3 threes in a row, ball again (on_fire.R)
 CC_ON <- load_module("character_creation.R") && exists("cc_ui") && exists("cc_server")
 CD_ON <- load_module("coach_drills.R") && exists("cd_ui") && exists("cd_server")
 DS_ON <- load_module("defense_specialists.R") && exists("ds_ui") && exists("ds_server")

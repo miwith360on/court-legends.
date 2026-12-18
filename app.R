@@ -1883,6 +1883,7 @@ load_module <- function(f) {
 LG_ON <- load_module("league.R") && exists("lg_server")   # League season and playoffs (league.R)
 CC_ON <- load_module("character_creation.R") && exists("cc_ui") && exists("cc_server")
 CD_ON <- load_module("coach_drills.R") && exists("cd_ui") && exists("cd_server")
+TM_ON <- load_module("type_matchups.R") && exists("tm_type")   # Type matchups (type_matchups.R)
 DS_ON <- load_module("defense_specialists.R") && exists("ds_ui") && exists("ds_server")
 LO_ON <- load_module("loadouts.R") && exists("lo_ui") && exists("lo_server")
 GB_ON <- load_module("gameboy_battle.R") && exists("gb_screen_1v1") && exists("gb_server")

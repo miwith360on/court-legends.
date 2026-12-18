@@ -1885,6 +1885,7 @@ CC_ON <- load_module("character_creation.R") && exists("cc_ui") && exists("cc_se
 CD_ON <- load_module("coach_drills.R") && exists("cd_ui") && exists("cd_server")
 DS_ON <- load_module("defense_specialists.R") && exists("ds_ui") && exists("ds_server")
 LO_ON <- load_module("loadouts.R") && exists("lo_ui") && exists("lo_server")
+DR_ON <- load_module("daily_rare_item.R") && exists("dr_server")   # Gear shop daily rare item (daily_rare_item.R)
 GB_ON <- load_module("gameboy_battle.R") && exists("gb_screen_1v1") && exists("gb_server")
 EV_ON <- load_module("evolutions.R") && exists("evo_apply") && exists("evo_server")
 WR_ON <- load_module("weight_room.R") && exists("wr_strength") && exists("wr_drill_apply")   # after coach_drills.R
@@ -2227,6 +2228,7 @@ server <- function(input, output, session) {
 
     } else if (rv$stage == "shop") {
       tagList(
+        if (DR_ON) uiOutput("dr_shop"),   # quick-buy Gatorade + today's rare item (daily_rare_item.R)
         div(class = "card",
             div(class = "who", "Gear shop"),
             h3("Gear up, coach"),
@@ -2274,6 +2276,7 @@ server <- function(input, output, session) {
   })
   if (LW_ON) lw_server(input, output, rv)   # living_world.R
   if (RT_ON) rt_server(input, output, rv)   # roaming_trainers.R
+  if (DR_ON) dr_server(input, output, rv)   # daily_rare_item.R
 
   output$dialog <- renderUI({
     if (!nzchar(rv$dialog)) return(div(class = "dialog", style = "color:#9aa4b2", "..."))

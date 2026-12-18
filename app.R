@@ -1887,6 +1887,7 @@ DS_ON <- load_module("defense_specialists.R") && exists("ds_ui") && exists("ds_s
 LO_ON <- load_module("loadouts.R") && exists("lo_ui") && exists("lo_server")
 GB_ON <- load_module("gameboy_battle.R") && exists("gb_screen_1v1") && exists("gb_server")
 EV_ON <- load_module("evolutions.R") && exists("evo_apply") && exists("evo_server")
+HF_ON <- load_module("hall_of_fame.R") && exists("hf_server")   # Hall of Fame (hall_of_fame.R)
 WR_ON <- load_module("weight_room.R") && exists("wr_strength") && exists("wr_drill_apply")   # after coach_drills.R
 LW_ON <- load_module("living_world.R") && exists("lw_server")   # Living world: clock, night, gym hours, weather (living_world.R)
 # Call a living_world.R helper if it loaded. If it didn't, or the helper errors,
@@ -2182,6 +2183,7 @@ server <- function(input, output, session) {
         uiOutput("squad"),
         if (EV_ON) uiOutput("evo_hub"),
         if (RT_ON) uiOutput("rt_card"),   # roaming trainers and world news (roaming_trainers.R)
+        if (HF_ON) uiOutput("hf_card"),   # Hall of Fame banners (hall_of_fame.R)
         actionButton("find", "Quick battle"),
         stats_button(),
         if (CC_ON && cc_squad_has_room(isolate(rv$player))) actionButton("cc_open", "Create a creature", class = "btn-sig"),
@@ -2892,6 +2894,8 @@ server <- function(input, output, session) {
   if (GB_ON) gb_server(input, output, rv, team_pts, DUO_TARGET)
   # Evolutions (evolutions.R)
   if (EV_ON) evo_server(input, output, rv, save_game)
+  # Hall of Fame (hall_of_fame.R)
+  if (HF_ON) hf_server(input, output, rv)
 
   start_duo <- function(trainer = NULL, id = NULL) {
     p <- rv$player
